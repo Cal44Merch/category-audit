@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The duplication audit — every issue, explained simply</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+  /* page-bespoke diagrams only — no chrome overrides */
+  .fight { display:grid; grid-template-columns: 1fr auto 1fr; gap:14px; align-items:center; margin:28px 0; }
+  .fight .pagebox { border:1.5px solid #d2d2d7; border-radius:12px; padding:14px 16px; background:#fff; text-align:center; font-weight:600; font-size:15px; }
+  .fight .pagebox small { display:block; font-weight:400; color:#6e6e73; margin-top:4px; font-size:13px; }
+  .fight .vs { color:#b91c1c; font-weight:700; font-size:13px; letter-spacing:.06em; }
+  .searchbar { max-width:420px; margin:0 auto 10px; border:1.5px solid #d2d2d7; border-radius:999px; padding:10px 18px; background:#fff; color:#1d1d1f; font-size:15px; display:flex; gap:10px; align-items:center; }
+  .searchbar .mag { color:#6e6e73; }
+  .arrows { text-align:center; color:#b91c1c; font-size:13px; font-weight:600; margin:6px 0 2px; }
+  .ladder { display:grid; gap:10px; margin:28px 0; }
+  .ladder .rung { display:grid; grid-template-columns: 150px 1fr; gap:14px; align-items:start; border:1px solid #e8e8ed; border-radius:12px; padding:14px 16px; background:#fff; }
+  .ladder .rung b { font-size:15px; }
+  .ladder .rung .what { color:#3a3a3c; font-size:14.5px; line-height:1.5; }
+  .ladder .rung .url { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:#0066cc; }
+  .ladder .rung .nourl { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:#6e6e73; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+  .ba .col { border-radius:12px; padding:16px; }
+  .ba .before { background:#fdf2f2; border:1px solid #f3d6d6; }
+  .ba .after { background:#f0f7f1; border:1px solid #d3e6d6; }
+  .ba h4 { margin:0 0 10px; font-size:13px; letter-spacing:.05em; text-transform:uppercase; }
+  .ba .before h4 { color:#b91c1c; } .ba .after h4 { color:#1d7a2e; }
+  .ba ul { margin:0; padding-left:18px; font-size:14.5px; line-height:1.55; }
+  .who { display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:2px; }
+  .who.you { background:#eef4fc; color:#0a5dc2; }
+  .who.agency { background:#fdf6e8; color:#9a6b00; }
+  .who.done { background:#f0f7f1; color:#1d7a2e; }
+  .dnum { color:#6e6e73; font-weight:400; }
+  @media (max-width:700px){ .fight{grid-template-columns:1fr;} .fight .vs{text-align:center;} .ba{grid-template-columns:1fr;} }
+  .content .verdict h2 { color:#fff; border-top:none; margin-top:0; padding-top:0; }
+  .content .verdict p { color:#f5f5f7; }
+  .content .verdict strong { color:#fff; }
+</style>
+</head>
+<body>
+<div class="top"><span class="gname">Forty Four · Category audit</span>
+  <a class="gtab on" href="index.html">Audit issues &amp; fixes</a>
+  <a class="gtab" href="../cat-structure-guide/index.html">Category structure guide</a>
+</div>
+<div class="layout"><main class="content">
+
+<p class="eyebrow">Sam's duplication audit · 12 June 2026</p>
+<h1>Every issue raised, what it really means, and the fix</h1>
+<p class="lede">Everything on this list is one problem wearing different costumes: <strong>two of our pages competing to answer the same search</strong>. When that happens Google doesn't pick both — it gets confused, splits the credit, and often ranks neither. Every fix below is just choosing one clear winner per search. No SEO degree required.</p>
+
+<h2>The one rule behind all of it</h2>
+<p>Imagine someone in Houston types this:</p>
+<div class="searchbar"><span class="mag">&#9906;</span> custom keychains</div>
+<div class="arrows">&darr; which of our pages should Google show? &darr;</div>
+<div class="fight">
+  <div class="pagebox">Novelty Keychains<small>10 products</small></div>
+  <div class="vs">VS</div>
+  <div class="pagebox">Keychains, Carabiners &amp; Bottle Openers<small>93 products</small></div>
+</div>
+<p>When two of our own pages both look like the answer, they fight each other instead of the competition. Google splits attention between them and the customer might land on the weaker one — here, a page with 10 products instead of 93. The fix is always the same: <strong>one search gets exactly one page</strong>, and the other thing becomes either a filter on that page or clearly something else.</p>
+<div class="callout good"><strong>The sentence to remember:</strong> one search, one page. Every decision below is just picking which page wins.</div>
+
+<h2>Good news first: most of the list was already fixed</h2>
+<p>Sam's AI ran its audit on the <strong>old category structure</strong> — the version from before the restructure. That's why several rows came back "can't locate": those pages genuinely don't exist anymore. Six of the flagged risks, including most of the "critical" ones, were already solved:</p>
+<div class="table-scroll"><table class="compare">
+  <tr><th>Flagged risk</th><th>Where it went</th></tr>
+  <tr><td>"Eco Bags" page vs eco tote page</td><td>The <strong>Eco page stays</strong> (/catalog/option/eco — the tag-driven view of all ~850 eco products, with its own keyword). What went: the eco <em>category</em> pages, each a near-twin of a real category page. Eco is now also a tick-box filter on every category — and category filtering on the Eco page itself gives the same "browse eco by category" journey without duplicate pages</td></tr>
+  <tr><td>"Eco Drinkware" page</td><td>Same — filter, not a page</td></tr>
+  <tr><td>"Eco Pens" vs "Eco &amp; Recycled Pens"</td><td>Both gone — one Ballpoint Pens page with an Eco filter</td></tr>
+  <tr><td>"Notebooks &amp; Journals" menu heading same as the page name</td><td>Heading renamed (NOTES &amp; PLANNING); four duplicate notebook pages merged into one</td></tr>
+  <tr><td>"Stress Relievers" vs "Stress Balls &amp; Fidget Toys"</td><td>One page now (and see decision 4 — it may split the <em>sensible</em> way)</td></tr>
+  <tr><td>"HEALTH &amp; PERSONAL CARE" heading clash</td><td>That heading doesn't exist in the new structure</td></tr>
+</table></div>
+
+<h2>Fixed yesterday: three menu-label problems</h2>
+<p>One thing to know: the grey ALL-CAPS headings in the menu (like HEADWEAR) are <strong>labels, not pages</strong>. They have no web address and Google never sees them — they only organise the menu. So label problems are tidiness problems, not ranking problems. Three were fixed on the spot:<span class="who done">done</span></p>
+<ul>
+  <li><strong>FOOD &amp; DRINKS</strong> (Events menu) — promised drinks it didn't have, and sat over exactly one page. Now simply <strong>SWEETS &amp; SNACKS</strong> — the label says exactly what's under it.</li>
+  <li><strong>ACCESSORIES</strong> (Apparel menu) — one lonely page under it (Sunglasses). Now simply <strong>SUNGLASSES</strong>.</li>
+  <li><strong>CLOTHING &amp; ACCESSORIES</strong> (Outdoor menu) — contained fans, towels and umbrellas… and zero clothing. Renamed to <strong>FANS, TOWELS &amp; UMBRELLAS</strong>, which can't lie.</li>
+</ul>
+
+<h2>Thirty seconds of vocabulary for the open decisions</h2>
+<p>Three kinds of thing live in our catalog. Knowing the difference is all the theory you need:</p>
+<div class="ladder">
+  <div class="rung"><div><b>Page</b><div class="url">/catalog/drinkware/tumblers</div></div>
+    <div class="what">Has its own web address. Google can rank it. Expensive real estate — every page must earn its place by answering a search people actually make.</div></div>
+  <div class="rung"><div><b>Filter</b><div class="nourl">no address — same page, narrowed</div></div>
+    <div class="what">A tick-box on a page (Material: Stainless). Free — invisible to Google. The right home for slices nobody searches for by name.</div></div>
+  <div class="rung"><div><b>SEO view</b><div class="url">/catalog/drinkware/tumblers/stainless</div></div>
+    <div class="what">A filter that got promoted to its own address <em>because the agency proved people search for it</em>. A saved search with a door. Only minted when there's a real keyword to win.</div></div>
+</div>
+<p>The whole system runs on one principle: <strong>proven searches get pages, everything else gets filters.</strong> Sam's instinct to split pages is right whenever there's a keyword to win, and wrong when there isn't — that's the line every fix below walks. All of these are now applied in the V2 go-live files.</p>
+
+<h2>The problems and the fixes applied</h2>
+
+<h3><span class="dnum">1 ·</span> Tumblers: two pages, 70% the same products <span class="who done">fix applied</span><span class="who agency">agency note</span></h3>
+<p><strong>The one finding from Sam's AI that's real and still live.</strong> "Tumblers — Stainless Steel" and "Tumblers — Single &amp; Double Wall" share 116 of their ~165 products, because most stainless tumblers are double-walled. Two near-identical pages chasing two tumbler searches — exactly the fight from the diagram above.</p>
+<div class="ba">
+  <div class="col before"><h4>Before</h4><ul><li>Stainless Steel — 164 products ("customized tumbler", 8,000 searches/mo)</li><li>Single &amp; Double Wall — 165 products ("custom double wall tumbler", 500/mo)</li><li>116 products on both</li></ul></div>
+  <div class="col after"><h4>Fix applied</h4><ul><li>Stainless Steel stays as is — it carries the big keyword (164 products)</li><li>Second page narrowed to <strong>genuinely double-wall products only</strong> and renamed <strong>Double Wall Tumblers</strong> (127 products) — the name now matches its own keyword</li><li>Remaining overlap is real (most double-walls ARE stainless) — the two pages answer different questions (material vs construction), and each gets its own intro copy</li></ul></div>
+</div>
+
+<h3><span class="dnum">2 ·</span> Keychains: the big keyword sits on the tiny page <span class="who done">fix applied</span><span class="who agency">agency note</span></h3>
+<p>"Custom keychains" (3,000 searches/mo) is currently assigned to the 10-product Novelty Keychains page, while the 93-product main keychains page has no keyword at all. That's our biggest keychain search pointed at our thinnest keychain page.</p>
+<p>Sam's note said "leave Novelty Keychains, remove keychains" — his instinct (only ONE page should own keychain searches) is exactly right; it just picks the wrong survivor. A 10-product page can't beat competitors' full ranges for a big search, and deleting the main page would leave 83 products homeless.</p>
+<div class="callout good"><strong>Fix applied:</strong> the big page is renamed <strong>Custom Keychains</strong> and takes the 3,000 keyword. Novelty Keychains folded into it as a filter. Sam gets his end state — one keychain page, no doubled names — with the survivor that can actually win. Six products that aren't really keychains (standalone bottle openers, a carabiner compass, a phone-holder clip) moved to truer homes.</div>
+
+<h3><span class="dnum">3 ·</span> Hats: Sam's split, done the safe way <span class="who done">fix applied</span><span class="who agency">agency note</span></h3>
+<p>Sam's point: the "Caps, Hats &amp; Beanies" page is being asked to win too many different searches at once — trucker hats, baseball caps, printed hats, bucket hats. Correct. But splitting into a Caps page <em>and</em> a Hats page would recreate the tumbler problem, because every cap <em>is</em> a hat — the two pages would hold nearly the same products.</p>
+<div class="ba">
+  <div class="col before"><h4>Before</h4><ul><li>One page: Caps, Hats &amp; Beanies (106 products)</li><li>Carries the whole hat keyword group at once</li></ul></div>
+  <div class="col after"><h4>Fix applied</h4><ul><li>Page renamed <strong>Hats</strong> — keeps the umbrella search "custom printed hats" (3,000/mo)</li><li><strong>Baseball Caps</strong> (56) and <strong>Trucker Hats</strong> (21) launch as SEO views with their own keyword clusters, day one</li><li>Beanies stays a filter — the agency found <em>no beanie keyword</em>, so a Beanies page would have nothing to win. It gets a page the day a keyword (and ≥20 products) exists</li></ul></div>
+</div>
+<p>This also answers Sam's launch worry ("never move keywords off a live page"): every keyword gets its <em>final</em> owner before launch, so later changes only ever <strong>add</strong> pages — nothing launched is ever rearranged.</p>
+
+<h3><span class="dnum">4 ·</span> Stress balls: Sam's split, exactly as he said <span class="who done">fix applied</span></h3>
+<p>Sam wanted "Stress Balls &amp; Fidget Toys" split in two — the panel agreed, and it's done: <strong>Stress Balls</strong> (28) and <strong>Fidget Toys</strong> (42) are now separate pages. Unlike caps-vs-hats, a stress ball is not a fidget spinner: the page splits cleanly down the middle (27 stress balls / 26 fidget toys, zero shared products). "Custom stress balls" (880/mo) sits on the pure Stress Balls page that answers it perfectly. Fidget Toys launches without a keyword — it's a real product type, so it earns a page anyway, and the agency can hunt a fidget keyword for it later.</p>
+
+<h3><span class="dnum">5 ·</span> Polo Shirts: a keyword with no shop behind it <span class="who done">fix applied</span><span class="who agency">agency note</span></h3>
+<p>"Polo shirts" gets ~1,000 searches/mo and our page had <strong>2 products</strong>. Anyone landing there bounces, and Google notices empty shelves. <strong>Fix applied: the page is removed</strong> — the two polos live under T-Shirts (with a Polo filter), and the keyword is parked until there's a real polo range to put behind it.</p>
+
+<h3><span class="dnum">6 ·</span> Spa sets vs personal care sets: downgraded — not a real problem <span class="who done">no change needed</span></h3>
+<p>"Personal Care Sets" (Wellness) and "Amenities &amp; Spa Sets" (Onboarding Packs) share 32 products. On inspection this is fine: <strong>products living on multiple pages is how the catalog is designed</strong> (each product has one primary home for its address and breadcrumb; extra memberships are for browsing — a spa mirror genuinely belongs on both pages). The duplication rule is about <em>pages</em> being near-twins chasing the same search — these two are mostly different (the shared 32 are under half of either page) and neither has a keyword to fight over. Distinct intro copy (wellness buyer vs hotel-style welcome kits) finishes the job. The only items worth a look: <strong>Pet Paw Wipes and a Pickleball Kit</strong>, which look out of place on both pages.</p>
+
+<h2>The five rules that stop this happening again</h2>
+<p>All of these issues trace back to a missing rule. These five are now the standing rules (ratified), and they prevent every class of problem above:</p>
+<ul>
+  <li><strong>One search, one page.</strong> A keyword lives on exactly one page — the one whose name and products match it best.</li>
+  <li><strong>Big searches live on big pages.</strong> The broadest keyword in a group goes to the parent page, never to a small slice of it (the keychain mistake).</li>
+  <li><strong>No page without a reason.</strong> A slice gets its own address only with a proven keyword AND roughly 20+ products (the beanies/polos test).</li>
+  <li><strong>Names never lie.</strong> Every product on a page must be what the page name says (the clothing-label mistake).</li>
+  <li><strong>Sibling pages stay different.</strong> Two pages under one parent share at most half their products (the tumbler mistake).</li>
+</ul>
+<details class="disclosure"><summary>Why these are safe to enforce automatically</summary>
+<p>Each rule is countable — product overlap percentages, product counts, name-vs-contents checks — so a script can verify the whole catalog in seconds every time the structure changes, before anything is uploaded. No judgment calls, no SEO expertise needed at check time. The thresholds (50% overlap, 20 products) are ratified defaults. One sanctioned exception is on record: the two tumbler views exceed the overlap cap because most double-wall tumblers are stainless — both pages are keyword-locked and carry distinct intents.</p></details>
+
+<div class="verdict">
+  <h2>Where this lands</h2>
+  <p>Everything above is applied. The finished structure lives in the <strong>44m-go-live-v2</strong> folder — categories, product assignments, redirects, dev note — ready to hand to the devs. Two things remain:</p>
+  <p><strong>1.</strong> The agency gets one update covering the keyword moves: keychains → the big page, the Double Wall Tumblers rename, the hat cluster regrouping, the parked polo keyword, and the missing beanie keyword.<br>
+  <strong>2.</strong> Spot-check the four name-classified product lists (Baseball Caps, Trucker Hats, Stress Balls vs Fidget Toys, Double Wall Tumblers) before upload — they were assigned by product wording.</p>
+  <p>The sentence to keep: <strong>one search, one page — and the page that wins is the one that actually answers it.</strong></p>
+</div>
+
+<div class="pgnav"><a class="pg" href="../cat-structure-guide/index.html">&larr; Category structure guide</a></div>
+</main>
+<aside class="toc-rail"><div class="toc-sticky"><p class="toc-title">On this page</p>
+<nav class="toc"><ul id="tocList"></ul></nav></div></aside></div>
+<script src="guide.js"></script>
+</body>
+</html>

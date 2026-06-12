@@ -1,0 +1,49 @@
+/* ============================================================
+   Multi-page guide chrome — layered on top of theme.css.
+   Gives every page of a multi-page HTML guide:
+   - sticky top tab bar (one tab per page)
+   - MDX-style "On this page" right rail (auto-built by guide.js)
+   - MDX-grade vertical rhythm between sections
+   - prev/next footer navigation
+   ============================================================ */
+
+/* ---------- top tab bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 10px 24px; display: flex; align-items: center;
+  gap: 18px; flex-wrap: wrap;
+}
+.gname { font-weight: 700; font-size: 14px; }
+.gtab {
+  font-size: 13px; color: var(--ink-quiet); text-decoration: none;
+  padding: 5px 10px; border-radius: 7px;
+}
+.gtab:hover { background: var(--bg-soft); }
+.gtab.on { background: var(--ink); color: #fff; font-weight: 500; }
+
+/* ---------- layout: content + "On this page" rail ---------- */
+/* theme.css defines .layout/.content/.toc-rail; here only guide tuning */
+.layout { padding-top: 48px; padding-bottom: 90px; }
+.toc-rail .toc-sticky { padding-top: 0; top: 72px; }
+
+/* ---------- vertical rhythm (matches wiki MDX) ---------- */
+.content h1 { margin: 6px 0 16px; }
+.content .lede { margin: 0 0 12px; }
+.content h2 {
+  margin: 56px 0 18px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+}
+.content h3 { margin: 32px 0 12px; }
+.content .verdict { margin-top: 48px; }
+
+/* ---------- prev / next ---------- */
+.pgnav {
+  display: flex; justify-content: space-between;
+  margin-top: 56px; padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+}
+.pg { color: var(--blue); text-decoration: none; font-weight: 500; font-size: 14px; }
+.pg.next { text-align: right; }
